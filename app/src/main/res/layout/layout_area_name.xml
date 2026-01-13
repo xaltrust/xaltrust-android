@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_350sdp"
+    android:background="@drawable/img_city"
+    android:padding="8dp"
+    android:elevation="3dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="2dp"
+        android:padding="@dimen/_8sdp"
+        android:orientation="vertical"
+        android:elevation="8dp">
+
+        <TextView
+            android:id="@+id/propertyTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover Prime Localities in Hyderabad"
+            android:fontFamily="@font/inter_bold_700"
+            android:textAlignment="center"
+            android:textSize="@dimen/_15ssp"
+            android:textColor="@color/white"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find Properties in the most sought after areas of Hyderabad"
+            android:fontFamily="@font/inter_semi_bold_600"
+            android:textAlignment="center"
+            android:textSize="@dimen/_13ssp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:textColor="@color/white"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+           <androidx.recyclerview.widget.RecyclerView
+               android:id="@+id/areaNameRecyclerView"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

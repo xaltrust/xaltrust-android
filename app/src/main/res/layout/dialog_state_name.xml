@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:gravity="center"
+    android:background="#80000000"
+    android:orientation="vertical">
+
+    <!-- MAIN CARD -->
+    <LinearLayout
+        android:layout_width="@dimen/_230sdp"
+        android:layout_height="@dimen/_280sdp"
+        android:background="@drawable/bg_location"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- TITLE -->
+        <TextView
+            android:id="@+id/dialogTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select State"
+            android:fontFamily="@font/inter_semi_bold_600"
+            android:textStyle="bold"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="@color/black"
+            android:gravity="center" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/stateNameRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:listitem="@layout/item_state_name"
+            android:layout_marginTop="@dimen/_20sdp"/>
+
+        <TextView
+            android:id="@+id/comingSoonText"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Coming Soon"
+            android:visibility="gone"
+            android:fontFamily="@font/inter_semi_bold_600"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/gray"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+</LinearLayout>

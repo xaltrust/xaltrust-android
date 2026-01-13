@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">XalTrust</string>
+    <string name="google_web_client_id">
+    496528748950-8a3uk9g19fub9pp7kfr256mv82cf7naj.apps.googleusercontent.com</string>
+    <string name="app_description" translatable="false">Description</string>
+    <string name="login_text" translatable="false">Login</string>
+    <string name="title_activity_signup">SignupActivity</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="login_btn" translatable="false">Login</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="open_drawer">Open navigation drawer</string>
+    <string name="close_drawer">Close navigation drawer</string>
+
+    <string-array name="road_size_list">
+        <item>Select Size in ft</item>
+        <item>20 ft</item>
+        <item>30 ft</item>
+        <item>40 ft</item>
+        <item>50 ft</item>
+        <item>60 ft</item>
+        <item>70 ft</item>
+        <item>80 ft</item>
+        <item>90 ft</item>
+        <item>100 ft</item>
+        <item>110 ft</item>
+        <item>120 ft</item>
+    </string-array>
+</resources>
