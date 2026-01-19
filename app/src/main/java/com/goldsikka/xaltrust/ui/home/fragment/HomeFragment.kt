@@ -49,6 +49,7 @@ import com.goldsikka.xaltrust.ui.home.adapter.StateNameAdapter
 import com.goldsikka.xaltrust.ui.home.viewModel.PriceDiscoveryViewModel
 import com.goldsikka.xaltrust.ui.home.viewModel.PrimeLocalitiesViewModel
 import com.goldsikka.xaltrust.utils.Constants.Toasty
+import com.goldsikka.xaltrust.utils.Constants.formatIndianPrice
 import com.google.gson.Gson
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -355,10 +356,42 @@ class HomeFragment : Fragment() {
             return false
         }
 
+        if (pin.startsWith("0")) {
+            binding.layoutPropertyForm.eneterPin.error =
+                "Value should not start with 0"
+            binding.layoutPropertyForm.eneterPin.requestFocus()
+            return false
+        }
+
         // Area
-        if (binding.layoutPropertyForm.area.text.toString().trim().isEmpty()) {
+        val areaText = binding.layoutPropertyForm.area.text.toString().trim()
+
+        if (areaText.isEmpty()) {
             binding.layoutPropertyForm.area.error = "Enter area"
             binding.layoutPropertyForm.area.requestFocus()
+            return false
+        }
+
+        val areaValue = areaText.toIntOrNull()
+        if (areaValue == null || areaValue <= 0) {
+            binding.layoutPropertyForm.area.error = "Enter valid area"
+            binding.layoutPropertyForm.area.requestFocus()
+            return false
+        }
+
+        val valueText =
+            binding.layoutPropertyForm.expectedValue.text.toString().trim()
+
+        if (valueText.isEmpty()) {
+            binding.layoutPropertyForm.expectedValue.error = "Enter value"
+            binding.layoutPropertyForm.expectedValue.requestFocus()
+            return false
+        }
+
+        if (valueText.startsWith("0")) {
+            binding.layoutPropertyForm.expectedValue.error =
+                "Value should not start with 0"
+            binding.layoutPropertyForm.expectedValue.requestFocus()
             return false
         }
 
@@ -366,12 +399,6 @@ class HomeFragment : Fragment() {
         if (binding.layoutPropertyForm.sizeFT.text.toString().trim().isEmpty()) {
             binding.layoutPropertyForm.sizeFT.error = "Enter road size"
             binding.layoutPropertyForm.sizeFT.requestFocus()
-            return false
-        }
-
-        if (binding.layoutPropertyForm.expectedValue.text.toString().trim().isEmpty()) {
-            binding.layoutPropertyForm.expectedValue.error = "Enter value"
-            binding.layoutPropertyForm.expectedValue.requestFocus()
             return false
         }
 
@@ -498,7 +525,9 @@ class HomeFragment : Fragment() {
                         is NetworkResult.Success -> {
                             val yearlyData = result.data?.yearlySummary
                             yearlyData?.let { setupChart(it) } // ✅ APPLY API DATA HERE
-                            binding.layoutGraphForm.tvCurrentAvgPrice.setText("₹ " + result.data?.currentPrice)
+                            binding.layoutGraphForm.tvCurrentAvgPrice.text =
+                                formatIndianPrice(result.data?.currentPrice?.toLong())
+
                             binding.layoutGraphForm.tvGrowth.setText("+" + result.data?.currentGrowth + " %")
                         }
 

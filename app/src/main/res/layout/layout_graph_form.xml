@@ -251,7 +251,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_semi_bold_600"
-                            android:text="/sq. ft."
+                            android:text=" /Sq.Yd"
                             android:textColor="@color/gray"
                             android:textSize="@dimen/_10ssp" />
                     </LinearLayout>

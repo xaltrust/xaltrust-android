@@ -11,6 +11,6 @@ interface AuthRepository {
 
     suspend fun login(loginRequest: LoginRequest): Flow<NetworkResult<LoginResponse>>
 
-    suspend fun verifyOtp(verifyOtpResponse: VerifyOtpRequest): Flow<NetworkResult<VerifyOtpResponse>>
+    suspend fun verifyOtp(verifyOtpRequest: VerifyOtpRequest): Flow<NetworkResult<VerifyOtpResponse>>
 
 }
