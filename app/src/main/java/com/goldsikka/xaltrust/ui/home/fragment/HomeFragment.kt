@@ -523,12 +523,27 @@ class HomeFragment : Fragment() {
                         }
 
                         is NetworkResult.Success -> {
-                            val yearlyData = result.data?.yearlySummary
-                            yearlyData?.let { setupChart(it) } // ✅ APPLY API DATA HERE
-                            binding.layoutGraphForm.tvCurrentAvgPrice.text =
-                                formatIndianPrice(result.data?.currentPrice?.toLong())
+                            if (result.data?.yearlySummary == null){
+                                Toasty(requireContext(), "No Commercial price data available")
+                                selectResidential()
+                                selectedProperty = true
+                                propertyTypeForGraph = "Residential Plot"
 
-                            binding.layoutGraphForm.tvGrowth.setText("+" + result.data?.currentGrowth + " %")
+                                binding.layoutGraphForm.tvArea.setText("All Area")
+                                binding.layoutGraphForm.apply {
+                                    priceDiscoveryViewModel.getPriceDiscoveryWithoutLocality(
+                                        tvlocation.text.toString(),
+                                        propertyTypeForGraph
+                                    )
+                                }
+                            }else {
+                                val yearlyData = result.data?.yearlySummary
+                                yearlyData?.let { setupChart(it) } // ✅ APPLY API DATA HERE
+                                binding.layoutGraphForm.tvCurrentAvgPrice.text =
+                                    formatIndianPrice(result.data?.currentPrice?.toLong())
+
+                                binding.layoutGraphForm.tvGrowth.setText("+" + result.data?.currentGrowth + " %")
+                            }
                         }
 
                         is NetworkResult.Error -> {
@@ -537,6 +552,14 @@ class HomeFragment : Fragment() {
                             selectResidential()
                             selectedProperty = true
                             propertyTypeForGraph = "Residential Plot"
+
+                            binding.layoutGraphForm.tvArea.setText("All Area")
+                            binding.layoutGraphForm.apply {
+                                priceDiscoveryViewModel.getPriceDiscoveryWithoutLocality(
+                                    tvlocation.text.toString(),
+                                    propertyTypeForGraph
+                                )
+                            }
                         }
 
                         else -> {}
